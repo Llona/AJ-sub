@@ -365,14 +365,14 @@ class rename_frame:
         return
 
     def start_count_timer(self, sec):
-        if self.timer_h and self.timer_h.isAlive():
+        if self.timer_h and self.timer_h.is_alive():
             self.timer_h.cancel()
         self.timer_h = Timer(sec, self.timer_count_expired)
 
         self.timer_h.start()
 
     def stop_count_timer(self):
-        if self.timer_h and self.timer_h.isAlive():
+        if self.timer_h and self.timer_h.is_alive():
             # Stop the timer instance
             self.timer_h.cancel()
             # print('Timer stopped')
